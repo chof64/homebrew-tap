@@ -8,7 +8,7 @@ cask "concurrent" do
   homepage "https://github.com/chof64/concurrent"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Concurrent.app"
   binary "#{appdir}/Concurrent.app/Contents/Resources/bin/concurrent"

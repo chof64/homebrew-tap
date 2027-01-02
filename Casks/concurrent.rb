@@ -1,6 +1,6 @@
 cask "concurrent" do
-  version "0.1.3"
-  sha256 "a8f4fe0f888aaec75b4914a1a6d18fd318bcaf955fd44675bb747b7030bd770f"
+  version "0.1.4"
+  sha256 "c8a9841a9bf4fe73d0577e4e928c4459a1e658189a2038db2112ee5b70272e78"
 
   url "https://github.com/chof64/concurrent/releases/download/v#{version}/Concurrent-#{version}-arm64.dmg"
   name "Concurrent"

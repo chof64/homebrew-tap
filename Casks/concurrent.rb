@@ -1,6 +1,6 @@
 cask "concurrent" do
-  version "0.1.2"
-  sha256 "8af95e20bef3ee60863a7e2dfb031bbfa5378da047248d9def69ecba08c0f1eb"
+  version "0.1.3"
+  sha256 "a8f4fe0f888aaec75b4914a1a6d18fd318bcaf955fd44675bb747b7030bd770f"
 
   url "https://github.com/chof64/concurrent/releases/download/v#{version}/Concurrent-#{version}-arm64.dmg"
   name "Concurrent"
@@ -13,12 +13,11 @@ cask "concurrent" do
   app "Concurrent.app"
   binary "#{appdir}/Concurrent.app/Contents/Resources/bin/concurrent"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Concurrent.app"],
-                   sudo: false,
-                   must_succeed: false,
-                   print_stderr: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Concurrent.app"],
+        must_succeed: false,
+        print_stderr: false
   end
 
   zap trash: [
